@@ -14,6 +14,11 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         ruby: ["3.4", "4.0", "jruby-10.1", "head", "jruby-head"]
+        # GitHub runs only a few macOS jobs at once for the whole account, so the unreleased Rubies run on Linux and
+        # Windows alone
+        exclude:
+          - { os: macos-latest, ruby: head }
+          - { os: macos-latest, ruby: jruby-head }
     name: ${{ matrix.os }} / ${{ matrix.ruby }}
     runs-on: ${{ matrix.os }}
     # The Rubies that have not been released yet are tested to hear about what is coming rather than to hold anything
