@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        ruby: ["3.4", "4.0", "jruby-10.1", "head", "jruby-head"]
+        ruby: ["3.4", "4.0", "4.1", "jruby-10.1", "head", "jruby-head"]
         # GitHub runs only a few macOS jobs at once for the whole account, so the unreleased Rubies run on Linux and
         # Windows alone
         exclude:
