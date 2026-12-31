@@ -1,0 +1,28 @@
+name: nightly
+# The Rubies that have not been released yet, to hear about what is coming. They run once a night rather than on every
+# pull request, and apart from the tests push_gem.yml waits for, so a failure holds up neither a merge nor a release
+on:
+  schedule:
+    - cron: "37 7 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Not macOS: GitHub runs only a few macOS jobs at once for the whole account
+        os: [ubuntu-latest, windows-latest]
+        ruby: [head, jruby-head]
+    name: ${{ matrix.os }} / ${{ matrix.ruby }}
+    runs-on: ${{ matrix.os }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+      with:
+        ruby-version: ${{ matrix.ruby }}
+        bundler-cache: true
+    - run: bundle exec rake spec
